@@ -18,7 +18,7 @@ Status key: [x] done, [ ] to do
 - [x] 6. DAX measures and the data model (relationships, date table) written down
 - [x] 7. Power BI build guide: three report pages, visuals and filters (I build the report myself)
 - [x] 8. Exploration notebook (with two dead ends) and run_all.py tested from a clean state
-- [ ] 9. README, INSIGHTS, LEARNING (interview questions), limitations
+- [x] 9. README, INSIGHTS, LEARNING (interview questions), limitations
 - [ ] 10. Check everything, ask before pushing to YISHU19
 
 ## Rules for me
