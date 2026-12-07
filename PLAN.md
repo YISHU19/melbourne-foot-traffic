@@ -13,7 +13,7 @@ Status key: [x] done, [ ] to do
 - [x] 1. Plan, .gitignore, pinned requirements
 - [x] 2. Download the open data and load it into DuckDB, with row-count checks against the portal
 - [x] 3. Data quality checks in SQL (nulls, duplicates, sensor gaps, odd counts) and the decisions they lead to
-- [ ] 4. Star schema in SQL (fact_counts, dim_sensor, dim_date, dim_hour) and CSV exports for Power BI
+- [x] 4. Star schema in SQL (fact_counts, dim_sensor, dim_date, dim_hour) and CSV exports for Power BI
 - [ ] 5. Business questions in SQL: busiest sensors, hour and weekday profile, year-on-year change, with results
 - [ ] 6. DAX measures and the data model (relationships, date table) written down
 - [ ] 7. Power BI build guide: three report pages, visuals and filters (I build the report myself)

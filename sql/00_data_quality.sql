@@ -62,13 +62,13 @@ GROUP BY month
 ORDER BY month;
 
 -- result: sensor_coverage
--- 7. Per sensor: first and last day seen, days with data, and share of the 731 possible days
+-- 7. Per sensor: first and last day seen, days with data, and share of the 730 possible days
 SELECT location_id,
        any_value(sensor_name) AS sensor_name,
        min(sensing_date) AS first_day,
        max(sensing_date) AS last_day,
        count(DISTINCT sensing_date) AS days_with_data,
-       round(100.0 * count(DISTINCT sensing_date) / 731, 1) AS pct_of_possible_days
+       round(100.0 * count(DISTINCT sensing_date) / 730, 1) AS pct_of_possible_days
 FROM pedestrian_counts_raw
 GROUP BY location_id
 ORDER BY pct_of_possible_days;
