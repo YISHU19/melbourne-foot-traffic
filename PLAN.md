@@ -17,7 +17,7 @@ Status key: [x] done, [ ] to do
 - [x] 5. Business questions in SQL: busiest sensors, hour and weekday profile, year-on-year change, with results
 - [x] 6. DAX measures and the data model (relationships, date table) written down
 - [x] 7. Power BI build guide: three report pages, visuals and filters (I build the report myself)
-- [ ] 8. Exploration notebook (with two dead ends) and run_all.py tested from a clean state
+- [x] 8. Exploration notebook (with two dead ends) and run_all.py tested from a clean state
 - [ ] 9. README, INSIGHTS, LEARNING (interview questions), limitations
 - [ ] 10. Check everything, ask before pushing to YISHU19
 
