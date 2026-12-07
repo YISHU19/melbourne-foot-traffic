@@ -1,0 +1,8 @@
+col,n_null,n_rows
+counts.pedestriancount,0,1633469
+counts.direction_1,0,1633469
+counts.direction_2,0,1633469
+counts.sensor_name,18181,1633469
+sensors.latitude,0,134
+sensors.installation_date,3,134
+sensors.sensor_description,0,134

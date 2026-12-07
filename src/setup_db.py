@@ -8,6 +8,8 @@ from pathlib import Path
 
 import duckdb
 
+from run_sql import split_statements
+
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 DB = ROOT / "data" / "melbourne.duckdb"
@@ -42,6 +44,11 @@ def main():
                count(DISTINCT location_id) AS sensors
         FROM pedestrian_counts_raw
     """).df().to_string(index=False))
+    views_sql = (ROOT / "sql" / "setup_views.sql").read_text(encoding="utf-8")
+    for _, stmt in split_statements(views_sql):
+        con.execute(stmt)
+    print("Created cleaning views")
+
     con.close()
     print(f"Built {DB.relative_to(ROOT)}")
 

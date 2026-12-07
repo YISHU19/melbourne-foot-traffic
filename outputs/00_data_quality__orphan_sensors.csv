@@ -1,0 +1,3 @@
+check_name,n_sensors
+"in counts, not in sensor table",2
+"in sensor table, never counted",34
