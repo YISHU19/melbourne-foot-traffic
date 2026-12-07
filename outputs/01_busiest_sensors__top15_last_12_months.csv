@@ -1,0 +1,16 @@
+busy_rank,sensor_description,sensor_name,complete_days,avg_daily_count,pct_of_all_sensor_averages
+1,Town Hall (West),Swa123_T,359,37531.0,4.3
+2,Flinders La-Swanston St (West),Swa31,350,36396.0,4.1
+3,"QV2 Apartments, 300 Swanston Street",QVN_T,359,30383.0,3.5
+4,Southbank Promenade,SouthB_T,362,29950.0,3.4
+5,Melbourne Central,Swa295_T,361,29323.0,3.3
+6,Elizabeth St - Flinders St (East) - New footpath,ElFi_T,363,26892.0,3.1
+7,Princes Bridge,PriNW_T,362,26428.0,3.0
+8,368 Elizabeth Street,Eli368_T,360,23756.0,2.7
+9,Bourke Street Mall (North),Bou292_T,156,22913.0,2.6
+10,Spencer St-Collins St (North),Col620_T,362,22544.0,2.6
+11,124 Elizabeth Street,Eli124_T,362,21932.0,2.5
+12,Building 80 RMIT,RMIT_T,362,20988.0,2.4
+13,Melbourne Central-Elizabeth St (East),Eli250_T,360,20896.0,2.4
+14,Little Collins St-Swanston St (East),Swa148_T,336,20591.0,2.3
+15,197 Elizabeth Street,Eli197_T,353,18591.0,2.1

@@ -1,0 +1,17 @@
+direction,sensor_description,prev_avg_daily,last_avg_daily,change_pct,change_people_per_day
+rise,Building 80 RMIT,16443.0,20988.0,27.6,4546.0
+rise,"Mounted on Toilet - Spencer Street, Batman Park",6498.0,8230.0,26.6,1732.0
+rise,231 Bourke St,9703.0,12009.0,23.8,2306.0
+rise,Little Collins St-Swanston St (East),17153.0,20591.0,20.0,3438.0
+rise,155-161 Russell Street,9266.0,10964.0,18.3,1699.0
+rise,Collins Street (North),13096.0,15009.0,14.6,1914.0
+rise,Collins Place (South),8560.0,9798.0,14.5,1238.0
+rise,Melbourne Central,25865.0,29323.0,13.4,3459.0
+fall,Grattan St-Swanston St (West),5095.0,3995.0,-21.6,-1100.0
+fall,I-Hub 526 La Trobe Street (Crossing),1439.0,1150.0,-20.1,-290.0
+fall,St Kilda Rd-Alexandra Gardens,9941.0,8586.0,-13.6,-1355.0
+fall,Lincoln-Swanston (West),4312.0,3752.0,-13.0,-560.0
+fall,QVM-Franklin St (North),2998.0,2641.0,-11.9,-357.0
+fall,RMIT Building 14,12906.0,11611.0,-10.0,-1294.0
+fall,Flinders St- ACMI,7886.0,7178.0,-9.0,-707.0
+fall,Flinders St (South),13357.0,12195.0,-8.7,-1162.0
