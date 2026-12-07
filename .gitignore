@@ -1,0 +1,28 @@
+# virtual env and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# data: downloaded files, the built database and exports are rebuilt by scripts
+data/raw/*
+!data/raw/.gitkeep
+data/*.duckdb
+data/*.duckdb.wal
+data/export/*
+!data/export/.gitkeep
+*.zip
+
+# Power BI local cache
+*.pbix.bak
+.pbi/
+**/cache.abf
+
+# secrets and local config
+.env
+.env.*
+*.key
+*.pem
+.vscode/
+.DS_Store
+Thumbs.db
