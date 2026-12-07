@@ -15,7 +15,7 @@ Status key: [x] done, [ ] to do
 - [x] 3. Data quality checks in SQL (nulls, duplicates, sensor gaps, odd counts) and the decisions they lead to
 - [x] 4. Star schema in SQL (fact_counts, dim_sensor, dim_date, dim_hour) and CSV exports for Power BI
 - [x] 5. Business questions in SQL: busiest sensors, hour and weekday profile, year-on-year change, with results
-- [ ] 6. DAX measures and the data model (relationships, date table) written down
+- [x] 6. DAX measures and the data model (relationships, date table) written down
 - [ ] 7. Power BI build guide: three report pages, visuals and filters (I build the report myself)
 - [ ] 8. Exploration notebook (with two dead ends) and run_all.py tested from a clean state
 - [ ] 9. README, INSIGHTS, LEARNING (interview questions), limitations

@@ -1,0 +1,108 @@
+// Measures for the Melbourne foot traffic model. Create them in a measure table called "_Measures".
+// Tables: fact_counts, dim_date, dim_sensor, dim_hour (see docs/data_model.md).
+// Expected values to check against are in docs/data_model.md.
+
+// ---------- Basics ----------
+Total Pedestrians = SUM ( fact_counts[pedestrian_count] )
+
+Sensors Reporting = DISTINCTCOUNT ( fact_counts[sensor_key] )
+
+// Rows are sensor-hours, so this counts how many hourly readings are in the current filter.
+Hourly Readings = COUNTROWS ( fact_counts )
+
+// ---------- Complete-day logic ----------
+// A day total is only fair when the sensor recorded all 24 hours (is_complete_day = TRUE).
+// Per sensor, DISTINCTCOUNT of the date keys on complete days is the number of complete days.
+Complete Sensor Days =
+CALCULATE (
+    COUNTROWS ( SUMMARIZE ( fact_counts, fact_counts[sensor_key], fact_counts[date_key] ) ),
+    fact_counts[is_complete_day] = TRUE ()
+)
+
+// Average people per sensor per complete day. SUMMARIZE builds one row per sensor and date, then we
+// average the daily totals. Matches the SQL view sensor_days_complete.
+Avg Daily Count per Sensor =
+AVERAGEX (
+    CALCULATETABLE (
+        SUMMARIZE ( fact_counts, fact_counts[sensor_key], fact_counts[date_key] ),
+        fact_counts[is_complete_day] = TRUE ()
+    ),
+    CALCULATE ( SUM ( fact_counts[pedestrian_count] ) )
+)
+
+Complete Day Share =
+DIVIDE (
+    [Complete Sensor Days],
+    COUNTROWS ( SUMMARIZE ( fact_counts, fact_counts[sensor_key], fact_counts[date_key] ) )
+)
+
+// ---------- Periods (dim_date[period] is 'previous 12 months' or 'last 12 months') ----------
+Avg Daily Last 12M =
+CALCULATE ( [Avg Daily Count per Sensor], dim_date[period] = "last 12 months" )
+
+Avg Daily Previous 12M =
+CALCULATE ( [Avg Daily Count per Sensor], dim_date[period] = "previous 12 months" )
+
+// Naive change across every sensor. Sensors installed or switched off part way through distort it,
+// so prefer the matched version below for any claim about growth.
+Naive Change % = DIVIDE ( [Avg Daily Last 12M] - [Avg Daily Previous 12M], [Avg Daily Previous 12M] )
+
+// ---------- Matched sensors (180+ complete days in BOTH periods) ----------
+Is Matched Sensor =
+VAR LastDays =
+    CALCULATE ( [Complete Sensor Days], dim_date[period] = "last 12 months" )
+VAR PrevDays =
+    CALCULATE ( [Complete Sensor Days], dim_date[period] = "previous 12 months" )
+RETURN
+    IF ( LastDays >= 180 && PrevDays >= 180, 1, 0 )
+
+Matched Sensors = SUMX ( VALUES ( dim_sensor[sensor_key] ), [Is Matched Sensor] )
+
+// Sum over matched sensors of each sensor's average daily count, same as the SQL network total.
+Matched Avg Daily Last 12M =
+SUMX ( VALUES ( dim_sensor[sensor_key] ), [Is Matched Sensor] * [Avg Daily Last 12M] )
+
+Matched Avg Daily Previous 12M =
+SUMX ( VALUES ( dim_sensor[sensor_key] ), [Is Matched Sensor] * [Avg Daily Previous 12M] )
+
+Matched Change % =
+DIVIDE ( [Matched Avg Daily Last 12M] - [Matched Avg Daily Previous 12M], [Matched Avg Daily Previous 12M] )
+
+// Per sensor change, for the movers chart. Blank for sensors that are not matched or are very quiet.
+Sensor Change % =
+IF (
+    [Is Matched Sensor] = 1 && [Avg Daily Previous 12M] >= 500,
+    DIVIDE ( [Avg Daily Last 12M] - [Avg Daily Previous 12M], [Avg Daily Previous 12M] )
+)
+
+// ---------- Time patterns ----------
+Avg per Sensor Hour = AVERAGE ( fact_counts[pedestrian_count] )
+
+Weekday Avg per Sensor Hour =
+CALCULATE ( [Avg per Sensor Hour], dim_date[is_weekend] = FALSE () )
+
+Weekend Avg per Sensor Hour =
+CALCULATE ( [Avg per Sensor Hour], dim_date[is_weekend] = TRUE () )
+
+// 100 = the average weekday. Use with weekday_name sorted by weekday_number.
+Weekday Index =
+VAR ThisDay = [Avg Daily Count per Sensor]
+VAR AllDays = CALCULATE ( [Avg Daily Count per Sensor], ALL ( dim_date[weekday_name], dim_date[weekday_number] ) )
+RETURN DIVIDE ( ThisDay, AllDays ) * 100
+
+// Hour with the highest average count for the current sensor selection.
+Peak Hour =
+VAR HourTable =
+    ADDCOLUMNS ( VALUES ( dim_hour[hour_of_day] ), "@avg", [Avg per Sensor Hour] )
+VAR TopRow = TOPN ( 1, HourTable, [@avg], DESC )
+RETURN MAXX ( TopRow, dim_hour[hour_of_day] )
+
+// ---------- Ranking and share ----------
+Sensor Rank by Avg Daily =
+IF (
+    NOT ISBLANK ( [Avg Daily Count per Sensor] ),
+    RANKX ( ALLSELECTED ( dim_sensor[sensor_description] ), [Avg Daily Count per Sensor], , DESC, DENSE )
+)
+
+Share of Total Pedestrians =
+DIVIDE ( [Total Pedestrians], CALCULATE ( [Total Pedestrians], ALLSELECTED ( dim_sensor ) ) )
